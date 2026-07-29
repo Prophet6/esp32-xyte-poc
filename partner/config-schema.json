@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ESP32-S3 GPIO Bridge Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["telemetry_interval_sec", "pins"],
+  "properties": {
+    "telemetry_interval_sec": {
+      "type": "integer",
+      "title": "Telemetry interval (seconds)",
+      "minimum": 5,
+      "maximum": 300,
+      "default": 15
+    },
+    "pins": {
+      "type": "array",
+      "title": "GPIO pin map",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "gpio", "mode"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Signal name",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+          },
+          "gpio": {
+            "type": "integer",
+            "title": "GPIO number",
+            "minimum": 0,
+            "maximum": 48
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode",
+            "enum": ["input", "output", "adc"]
+          },
+          "pull": {
+            "type": "string",
+            "title": "Pull",
+            "enum": ["none", "up", "down"],
+            "default": "none"
+          },
+          "invert": {
+            "type": "boolean",
+            "title": "Invert logic",
+            "default": false
+          },
+          "default": {
+            "type": "boolean",
+            "title": "Default output level",
+            "default": false
+          },
+          "report": {
+            "type": "string",
+            "title": "Telemetry type",
+            "enum": ["bool", "int", "float"],
+            "default": "bool"
+          },
+          "scale": {
+            "type": "number",
+            "title": "ADC scale factor",
+            "default": 1.0
+          }
+        }
+      }
+    }
+  }
+}

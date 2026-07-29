@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ESP32 Xyte Setup</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>ESP32 → Xyte</h1>
+    <p class="sub">SoftAP onboarding</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab active" data-tab="wifi" id="tab-wifi" role="tab">1 · Wi‑Fi</button>
+    <button type="button" class="tab" data-tab="xyte" id="tab-xyte" role="tab" disabled>2 · Xyte</button>
+    <button type="button" class="tab" data-tab="gpio" id="tab-gpio" role="tab" disabled>3 · GPIO</button>
+  </nav>
+
+  <main>
+    <!-- Wi-Fi -->
+    <section id="panel-wifi" class="panel active" role="tabpanel">
+      <h2>Join a network</h2>
+      <p class="help">Scan nearby SSIDs or type a hidden network. Connection is validated for several seconds before you can continue.</p>
+      <div class="row">
+        <button type="button" id="btn-scan" class="secondary">Scan networks</button>
+      </div>
+      <label>SSID
+        <select id="ssid-select"><option value="">— select —</option></select>
+      </label>
+      <label>Or enter SSID
+        <input id="ssid-manual" type="text" autocomplete="off" placeholder="Network name" />
+      </label>
+      <label>Password
+        <input id="wifi-pass" type="password" autocomplete="off" placeholder="Wi‑Fi password" />
+      </label>
+      <div class="actions">
+        <button type="button" id="btn-wifi-connect" class="primary">Connect</button>
+      </div>
+      <div id="wifi-status-line" class="status-line"></div>
+    </section>
+
+    <!-- Xyte -->
+    <section id="panel-xyte" class="panel" role="tabpanel" hidden>
+      <h2>Xyte connection</h2>
+      <p class="help">Edit provisioning fields. Status chips update in realtime while this page is open.</p>
+      <div class="chips" id="xyte-chips"></div>
+      <label>Hardware key
+        <input id="hw-key" type="text" autocomplete="off" placeholder="From Partner Portal → Model → Hardware Keys" />
+      </label>
+      <label>Serial number
+        <input id="sn" type="text" autocomplete="off" />
+      </label>
+      <label>Cloud ID (claim with this)
+        <input id="cloud-id" type="text" readonly />
+      </label>
+      <label>Telemetry interval (seconds)
+        <input id="telem-iv" type="number" min="5" max="300" />
+      </label>
+      <label>Device ID
+        <input id="device-id" type="text" readonly />
+      </label>
+      <label>Hub URL
+        <input id="hub-url" type="text" readonly />
+      </label>
+      <div class="actions">
+        <button type="button" id="btn-xyte-save" class="secondary">Save fields</button>
+        <button type="button" id="btn-xyte-register" class="primary">Register with Xyte</button>
+      </div>
+      <div id="xyte-msg" class="status-line"></div>
+    </section>
+
+    <!-- GPIO -->
+    <section id="panel-gpio" class="panel" role="tabpanel" hidden>
+      <h2>GPIO pin map</h2>
+      <p class="help">Configure pins, apply to hardware, and toggle outputs. A basic Lua pad is included for simple local experiments (server-side execution TBD).</p>
+      <div class="table-wrap">
+        <table id="pin-table">
+          <thead>
+            <tr>
+              <th>Name</th><th>GPIO</th><th>Mode</th><th>Pull</th><th>Live</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button type="button" id="btn-add-pin" class="secondary">Add pin</button>
+        <button type="button" id="btn-gpio-apply" class="primary">Apply map</button>
+      </div>
+      <h3>Lua (basic)</h3>
+      <textarea id="lua-pad" rows="6" spellcheck="false" placeholder="-- Example (not executed until lua bridge is enabled)&#10;-- set(&quot;relay_1&quot;, true)"></textarea>
+      <div class="actions">
+        <button type="button" id="btn-lua-run" class="secondary" title="Placeholder until lua_bridge lands">Run (soon)</button>
+      </div>
+      <div id="gpio-msg" class="status-line"></div>
+    </section>
+  </main>
+
+  <!-- Validation modal -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card">
+      <h3 id="modal-title">Connecting…</h3>
+      <p id="modal-body">Please wait</p>
+      <div class="progress"><div id="modal-bar"></div></div>
+      <button type="button" id="modal-close" class="secondary" hidden>Close</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

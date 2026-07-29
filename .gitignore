@@ -1,0 +1,35 @@
+# Secrets & local archive (never push)
+_archive/
+**/token.txt
+**/secrets.h
+**/secrets.json
+sdkconfig
+sdkconfig.old
+sdkconfig.local
+*.pem
+*.key
+
+# ESP-IDF / build
+firmware/build/
+firmware/managed_components/
+firmware/dependencies.lock
+*.bin
+*.elf
+*.map
+*.pyc
+__pycache__/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python mock tools
+tools/**/.venv/
+tools/**/venv/
+.env
+.env.*

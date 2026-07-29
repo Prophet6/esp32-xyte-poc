@@ -1,0 +1,24 @@
+menu "ESP32 Xyte POC"
+
+    config XYTE_FIRMWARE_VERSION
+        string "Firmware version string"
+        default "0.1.0"
+
+    config XYTE_SOFTAP_SSID
+        string "SoftAP SSID"
+        default "ESP32-XYTE-Setup"
+
+    config XYTE_SOFTAP_PASSWORD
+        string "SoftAP password (empty = open)"
+        default ""
+
+    config XYTE_HARDWARE_KEY
+        string "Default Xyte hardware key (prefer NVS / UI; do not commit secrets)"
+        default "REPLACE_WITH_HARDWARE_KEY"
+
+    config XYTE_DEFAULT_TELEMETRY_INTERVAL_SEC
+        int "Default telemetry interval (seconds)"
+        range 5 300
+        default 15
+
+endmenu
